@@ -1,0 +1,265 @@
+/* ==========================================================
+   Henry Starks | Webtext Portfolio
+   Built from the Pitt Fuego Webtext Generator (MIT license).
+   Colors live in the :root block below, so you can change
+   the whole theme by editing those few values.
+   ========================================================== */
+
+:root {
+  --ink: #0c2237;        /* main text, deep navy */
+  --navy: #123a5e;       /* headings, hover states */
+  --blue: #1d6a96;       /* buttons, links */
+  --teal: #1b8e9b;       /* accents */
+  --mist: #eef5f9;       /* page background */
+  --ice: #e3eff6;        /* pills and soft fills */
+  --line: #d3e2ec;       /* card borders */
+  --muted: #4a6178;      /* footer and small text */
+}
+
+/* ---------- Base ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body, html {
+  margin: 0;
+  font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background-color: var(--mist);
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', 'Public Sans', system-ui, sans-serif;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+a { color: var(--blue); }
+
+a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* Lets keyboard users jump past the hero */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  background: #fff;
+  color: var(--navy);
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip-link:focus { top: 16px; }
+
+
+/* ---------- Hero ---------- */
+
+.hero-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(140deg, #0a1d30 0%, #123a5e 55%, #17747f 115%);
+}
+
+/* Faint grid that fades out toward the lower left */
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 75% 35%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  width: min(860px, 88%);
+  margin: 0 auto;
+  padding: 96px 0;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: clamp(3rem, 9vw, 6.25rem);
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.hero-text h2 {
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: #cfe6ee;
+}
+
+.hero-text .button-box {
+  height: auto;
+  justify-content: flex-start;
+  margin-top: 40px;
+}
+
+.hero-text .button {
+  background-color: #fff;
+  color: var(--navy);
+}
+
+.hero-text .button:hover {
+  background-color: #cfe8f0;
+}
+
+.hero-image a:focus-visible { outline-color: #9be0e8; }
+
+
+/* ---------- Text block (About) ---------- */
+
+.text-block {
+  display: block;
+  width: min(860px, 88%);
+  margin: 110px auto 80px;
+  font-size: 1.2rem;
+}
+
+.text-block h2 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.text-block p { margin: 0; max-width: 40em; }
+
+
+/* ---------- Projects ---------- */
+
+.projects {
+  width: min(860px, 88%);
+  margin: 0 auto 110px;
+}
+
+.projects > h2 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.projects > p {
+  margin: 0 0 36px;
+  color: var(--muted);
+}
+
+/* Each project box takes its stripe color from --accent (set inline in index.html) */
+.project {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent, var(--blue));
+  border-radius: 10px;
+  padding: 28px 32px 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(12, 34, 55, 0.04), 0 8px 24px rgba(12, 34, 55, 0.05);
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--ice);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.project h3 {
+  font-size: 1.55rem;
+  letter-spacing: -0.015em;
+  margin: 14px 0 8px;
+}
+
+.project p {
+  max-width: 62ch;
+  margin: 0 0 22px;
+}
+
+
+/* ---------- Button ---------- */
+
+.button-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--blue);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover { background-color: var(--navy); }
+
+
+/* ---------- Pull quote ---------- */
+
+.pull-quote {
+  display: block;
+  width: min(860px, 88%);
+  padding: 36px 0;
+  border-top: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  margin: 0 auto 100px;
+}
+
+.pull-quote h2 {
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 0 16px 56px;
+  margin: auto;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer p { margin: 4px 0; }
+
+
+/* ---------- Small screens ---------- */
+
+@media screen and (max-width: 800px) {
+  .text-block {
+    margin: 80px auto 60px;
+    font-size: 1.1rem;
+  }
+
+  .project { padding: 22px 20px 24px; }
+
+  .hero-text { padding: 72px 0; }
+}
